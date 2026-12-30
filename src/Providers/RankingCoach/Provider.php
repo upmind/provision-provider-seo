@@ -50,26 +50,21 @@ class Provider extends Category implements ProviderInterface
     public function create(CreateParams $params): CreateResult
     {
         try {
-            if (empty($params->customer_name)) {
-                $this->errorResult('Customer name is required!');
-            }
-
             if (filter_var($params->customer_id, FILTER_VALIDATE_EMAIL)) {
                 $this->errorResult('Customer ID cannot be an email address!');
             }
 
-            $customerId = (string)($params->service_id ?: $params->customer_id);
-
-            $this->api()->createAccount(
-                $customerId,
+            $identifier = $this->api()->createAccount(
+                $params->service_id,
+                (string) $params->customer_id,
                 $params->customer_email,
-                $params->customer_name,
+                (string) $params->customer_name,
                 $params->domain,
                 $params->package_identifier
             );
 
             return CreateResult::create()
-                ->setUsername($customerId)
+                ->setUsername((string) $identifier)
                 ->setDomain($params->domain)
                 ->setPackageIdentifier($params->package_identifier)
                 ->setMessage('Account created');

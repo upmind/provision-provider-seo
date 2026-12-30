@@ -20,3 +20,7 @@ docker-compose.yml
 # System
 .DS_Store
 error_log
+
+# Local credentials and working files
+.env
+input/
